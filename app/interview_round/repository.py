@@ -10,3 +10,7 @@ async def get(session: AsyncSession, round_id: int) -> InterviewRound | None:
 async def apply(round_: InterviewRound, changes: dict[str, object]) -> None:
     for field, value in changes.items():
         setattr(round_, field, value)
+
+
+async def add(session: AsyncSession, round_: InterviewRound) -> None:
+    session.add(round_)
