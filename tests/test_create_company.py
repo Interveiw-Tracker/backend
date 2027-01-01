@@ -57,6 +57,7 @@ async def test_the_same_company_name_can_be_saved_twice(client):
         {"name": "Acme", "contacted_on": "yesterday"},
         {"name": "Acme", "current_ctc": -1},
         {"name": "Acme", "offered_ctc": 10000},
+        {"name": "Acme", "offered_ctc": 9999.999},
         {"name": "Acme", "rounds": [{"round_type": "Chat"}]},
         {"name": "Acme", "rounds": [{"result": "Passed"}]},
     ],
@@ -66,3 +67,11 @@ async def test_invalid_input_is_rejected_and_nothing_is_saved(client, body):
 
     assert response.status_code == 422
     assert (await client.get("/api/companies")).json() == []
+
+
+async def test_a_round_and_the_follow_up_fields_have_defaults(client):
+    created = await client.post("/api/companies", json={"name": "Acme", "rounds": [{}]})
+
+    saved = (await client.get(f"/api/companies/{created.json()['id']}")).json()
+    assert (saved["will_get_back"], saved["contacted_on"], saved["tentative_date"]) == (False, None, None)
+    assert [(r["round_type"], r["result"], r["round_date"]) for r in saved["rounds"]] == [("HR screen", "Scheduled", None)]

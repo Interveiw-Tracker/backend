@@ -7,8 +7,8 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from app.company.model import Channel, Source, Status, WorkMode
 from app.interview_round.schema import RoundCreate, RoundRead
 
-# The database column holds at most four digits before the decimal point.
-Lpa = Annotated[float, Field(ge=0, lt=10000)]
+# The largest value the Numeric(6, 2) column can hold.
+Lpa = Annotated[float, Field(ge=0, le=9999.99)]
 
 
 class CompanyCreate(BaseModel):
