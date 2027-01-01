@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.company import repository
 from app.company.model import Company
-from app.company.schema import CompanyCreate
+from app.company.schema import CompanyCreate, CompanyUpdate
 from app.interview_round.model import InterviewRound
 
 
@@ -29,3 +29,16 @@ async def create_company(session: AsyncSession, data: CompanyCreate) -> Company:
     await repository.add(session, company)
     await session.commit()
     return company
+
+
+async def update_company(session: AsyncSession, company_id: int, data: CompanyUpdate) -> Company:
+    company = await get_company(session, company_id)
+    await repository.apply(company, data.model_dump(exclude_unset=True))
+    await session.commit()
+    return company
+
+
+async def delete_company(session: AsyncSession, company_id: int) -> None:
+    # The rounds are already loaded, so the relationship cascade deletes them too.
+    await repository.delete(session, await get_company(session, company_id))
+    await session.commit()
