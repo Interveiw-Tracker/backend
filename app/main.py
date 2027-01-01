@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 
 from app.company.route import router as company_router
-from app.interview_round import model as interview_round_model  # noqa: F401  (registers the table)
+from app.interview_round.route import router as round_router
 
 app = FastAPI(title="Interview Tracker")
 app.include_router(company_router)
+app.include_router(round_router)

@@ -18,3 +18,12 @@ async def get_with_rounds(session: AsyncSession, company_id: int) -> Company | N
 
 async def add(session: AsyncSession, company: Company) -> None:
     session.add(company)
+
+
+async def apply(company: Company, changes: dict[str, object]) -> None:
+    for field, value in changes.items():
+        setattr(company, field, value)
+
+
+async def delete(session: AsyncSession, company: Company) -> None:
+    await session.delete(company)
