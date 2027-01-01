@@ -35,7 +35,6 @@ def upgrade() -> None:
     sa.Column('discussion_notes', sa.Text(), server_default='', nullable=False),
     sa.Column('jd_text', sa.Text(), server_default='', nullable=False),
     sa.Column('jd_link', sa.String(), server_default='', nullable=False),
-    sa.Column('is_sample', sa.Boolean(), server_default='false', nullable=False),
     sa.CheckConstraint("btrim(name) <> ''", name='company_name_not_blank'),
     sa.CheckConstraint("contacted_via IN ('Phone call', 'Email', 'LinkedIn', 'Naukri', 'WhatsApp', 'Other')", name='company_contacted_via'),
     sa.CheckConstraint("source IN ('Naukri', 'LinkedIn', 'Referral', 'Company site', 'Consultancy', 'Other')", name='company_source'),

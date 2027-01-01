@@ -19,8 +19,3 @@ async def get_company(session: AsyncSession, company_id: int) -> Company:
     if company is None:
         raise CompanyNotFound
     return company
-
-
-async def remove_samples(session: AsyncSession) -> None:
-    await repository.delete_samples(session)
-    await session.commit()

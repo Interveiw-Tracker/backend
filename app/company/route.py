@@ -10,7 +10,6 @@ from app.company.schema import CompanyRead
 from app.core.database import get_session
 
 router = APIRouter(prefix="/api/companies", tags=["companies"])
-samples_router = APIRouter(prefix="/api/samples", tags=["samples"])
 
 Session = Annotated[AsyncSession, Depends(get_session)]
 
@@ -26,8 +25,3 @@ async def get_company(company_id: int, session: Session) -> Company:
         return await service.get_company(session, company_id)
     except service.CompanyNotFound:
         raise HTTPException(status_code=404, detail="Company not found")
-
-
-@samples_router.delete("", status_code=204)
-async def remove_samples(session: Session) -> None:
-    await service.remove_samples(session)
