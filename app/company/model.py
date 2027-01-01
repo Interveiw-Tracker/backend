@@ -10,6 +10,7 @@ from app.core.database import Base, one_of, text_column
 if TYPE_CHECKING:
     from app.interview_round.model import InterviewRound
 
+
 class Status(StrEnum):
     CALL_RECEIVED = "Call received"
     IN_PROCESS = "In process"

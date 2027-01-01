@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base, one_of, text_column
 
+
 class RoundType(StrEnum):
     HR_SCREEN = "HR screen"
     ONLINE_ASSESSMENT_CODING = "Online assessment / coding"
