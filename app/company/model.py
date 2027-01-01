@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import CheckConstraint, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base, one_of
+from app.core.database import Base, one_of, text_column
 
 if TYPE_CHECKING:
     from app.interview_round.model import InterviewRound
@@ -13,10 +13,6 @@ STATUSES = ("Call received", "In process", "Awaiting response", "Offer", "Reject
 WORK_MODES = ("Onsite", "Hybrid", "Remote")
 CHANNELS = ("Phone call", "Email", "LinkedIn", "Naukri", "WhatsApp", "Other")
 SOURCES = ("Naukri", "LinkedIn", "Referral", "Company site", "Consultancy", "Other")
-
-
-def text_column(kind: type[String] | type[Text] = String) -> Mapped[str]:
-    return mapped_column(kind, default="", server_default="")
 
 
 class Company(Base):

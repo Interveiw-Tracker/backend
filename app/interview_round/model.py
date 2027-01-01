@@ -3,7 +3,7 @@ from datetime import date, time
 from sqlalchemy import ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.core.database import Base, one_of
+from app.core.database import Base, one_of, text_column
 
 ROUND_TYPES = (
     "HR screen",
@@ -29,8 +29,8 @@ class InterviewRound(Base):
     result: Mapped[str] = mapped_column(String, default="Scheduled", server_default="Scheduled")
     round_date: Mapped[date | None]
     round_time: Mapped[time | None]
-    interviewer: Mapped[str] = mapped_column(String, default="", server_default="")
-    venue: Mapped[str] = mapped_column(String, default="", server_default="")
-    questions_asked: Mapped[str] = mapped_column(Text, default="", server_default="")
-    feedback: Mapped[str] = mapped_column(Text, default="", server_default="")
-    topics_to_revise: Mapped[str] = mapped_column(Text, default="", server_default="")
+    interviewer: Mapped[str] = text_column()
+    venue: Mapped[str] = text_column()
+    questions_asked: Mapped[str] = text_column(Text)
+    feedback: Mapped[str] = text_column(Text)
+    topics_to_revise: Mapped[str] = text_column(Text)

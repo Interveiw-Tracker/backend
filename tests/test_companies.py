@@ -50,3 +50,29 @@ async def test_reading_an_unknown_company_is_not_found(client):
     response = await client.get("/api/companies/999999")
 
     assert response.status_code == 404
+
+
+async def test_samples_carry_the_reference_design_values(client):
+    companies = (await client.get("/api/companies")).json()
+
+    assert [
+        (
+            c["recruiter_name"], c["contacted_via"], c["source"], c["salary_discussed"],
+            c["offered_ctc"], c["will_get_back"], c["contacted_on"],
+        )
+        for c in companies
+    ] == [
+        ("Asha (sample)", "Email", "LinkedIn", "11.5", None, False, days_from_today(-3)),
+        ("Ravi (sample)", "LinkedIn", "Referral", "12", None, False, days_from_today(-6)),
+        ("Neha (sample)", "Phone call", "Consultancy", "12", 11.8, False, days_from_today(-9)),
+        ("Imran (sample)", "Email", "Naukri", "10", None, False, days_from_today(-12)),
+        ("Priya (sample)", "LinkedIn", "LinkedIn", "", None, True, days_from_today(-15)),
+    ]
+    assert [
+        [(r["round_type"], r["result"], r["questions_asked"]) for r in c["rounds"]] for c in companies[1:]
+    ] == [
+        [("Online assessment / coding", "Awaiting result", "Debounce, closures")],
+        [("HR final", "Cleared", "")],
+        [("Technical", "Not cleared", "Event loop, useMemo")],
+        [],
+    ]
