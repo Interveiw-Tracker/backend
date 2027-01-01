@@ -14,14 +14,14 @@ Lpa = Annotated[float, Field(ge=0, le=9999.99)]
 class CompanyCreate(BaseModel):
     name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     role: str = ""
-    status: Status = "Call received"
+    status: Status = Status.CALL_RECEIVED
     location: str = ""
-    work_mode: WorkMode = "Hybrid"
+    work_mode: WorkMode = WorkMode.HYBRID
     recruiter_name: str = ""
-    contacted_via: Channel = "Phone call"
+    contacted_via: Channel = Channel.PHONE_CALL
     phone: str = ""
     email: str = ""
-    source: Source = "Naukri"
+    source: Source = Source.NAUKRI
     contacted_on: date | None = None
     salary_discussed: str = ""
     current_ctc: Lpa | None = None

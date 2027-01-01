@@ -6,8 +6,8 @@ from app.interview_round.model import Result, RoundType
 
 
 class RoundCreate(BaseModel):
-    round_type: RoundType = "HR screen"
-    result: Result = "Scheduled"
+    round_type: RoundType = RoundType.HR_SCREEN
+    result: Result = Result.SCHEDULED
     round_date: date | None = None
     round_time: time | None = None
     interviewer: str = ""

@@ -1,5 +1,6 @@
 from datetime import date
-from typing import TYPE_CHECKING, Literal, get_args
+from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -9,38 +10,61 @@ from app.core.database import Base, one_of, text_column
 if TYPE_CHECKING:
     from app.interview_round.model import InterviewRound
 
-Status = Literal["Call received", "In process", "Awaiting response", "Offer", "Rejected", "Declined", "No response"]
-WorkMode = Literal["Onsite", "Hybrid", "Remote"]
-Channel = Literal["Phone call", "Email", "LinkedIn", "Naukri", "WhatsApp", "Other"]
-Source = Literal["Naukri", "LinkedIn", "Referral", "Company site", "Consultancy", "Other"]
+class Status(StrEnum):
+    CALL_RECEIVED = "Call received"
+    IN_PROCESS = "In process"
+    AWAITING_RESPONSE = "Awaiting response"
+    OFFER = "Offer"
+    REJECTED = "Rejected"
+    DECLINED = "Declined"
+    NO_RESPONSE = "No response"
 
-STATUSES = get_args(Status)
-WORK_MODES = get_args(WorkMode)
-CHANNELS = get_args(Channel)
-SOURCES = get_args(Source)
+
+class WorkMode(StrEnum):
+    ONSITE = "Onsite"
+    HYBRID = "Hybrid"
+    REMOTE = "Remote"
+
+
+class Channel(StrEnum):
+    PHONE_CALL = "Phone call"
+    EMAIL = "Email"
+    LINKEDIN = "LinkedIn"
+    NAUKRI = "Naukri"
+    WHATSAPP = "WhatsApp"
+    OTHER = "Other"
+
+
+class Source(StrEnum):
+    NAUKRI = "Naukri"
+    LINKEDIN = "LinkedIn"
+    REFERRAL = "Referral"
+    COMPANY_SITE = "Company site"
+    CONSULTANCY = "Consultancy"
+    OTHER = "Other"
 
 
 class Company(Base):
     __tablename__ = "company"
     __table_args__ = (
         CheckConstraint("btrim(name) <> ''", name="company_name_not_blank"),
-        one_of("status", STATUSES, "company_status"),
-        one_of("work_mode", WORK_MODES, "company_work_mode"),
-        one_of("contacted_via", CHANNELS, "company_contacted_via"),
-        one_of("source", SOURCES, "company_source"),
+        one_of("status", Status, "company_status"),
+        one_of("work_mode", WorkMode, "company_work_mode"),
+        one_of("contacted_via", Channel, "company_contacted_via"),
+        one_of("source", Source, "company_source"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String)
     role: Mapped[str] = text_column()
-    status: Mapped[str] = mapped_column(String, default="Call received", server_default="Call received")
+    status: Mapped[str] = mapped_column(String, default=Status.CALL_RECEIVED, server_default=Status.CALL_RECEIVED)
     location: Mapped[str] = text_column()
-    work_mode: Mapped[str] = mapped_column(String, default="Hybrid", server_default="Hybrid")
+    work_mode: Mapped[str] = mapped_column(String, default=WorkMode.HYBRID, server_default=WorkMode.HYBRID)
     recruiter_name: Mapped[str] = text_column()
-    contacted_via: Mapped[str] = mapped_column(String, default="Phone call", server_default="Phone call")
+    contacted_via: Mapped[str] = mapped_column(String, default=Channel.PHONE_CALL, server_default=Channel.PHONE_CALL)
     phone: Mapped[str] = text_column()
     email: Mapped[str] = text_column()
-    source: Mapped[str] = mapped_column(String, default="Naukri", server_default="Naukri")
+    source: Mapped[str] = mapped_column(String, default=Source.NAUKRI, server_default=Source.NAUKRI)
     contacted_on: Mapped[date | None]
     salary_discussed: Mapped[str] = text_column()
     current_ctc: Mapped[float | None] = mapped_column(Numeric(6, 2, asdecimal=False))
