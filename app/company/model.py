@@ -47,7 +47,6 @@ class Company(Base):
     discussion_notes: Mapped[str] = text_column(Text)
     jd_text: Mapped[str] = text_column(Text)
     jd_link: Mapped[str] = text_column()
-    is_sample: Mapped[bool] = mapped_column(default=False, server_default="false")
 
     rounds: Mapped[list["InterviewRound"]] = relationship(
         order_by="InterviewRound.id", cascade="all, delete-orphan", passive_deletes=True, lazy="raise"

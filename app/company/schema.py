@@ -30,5 +30,4 @@ class CompanyRead(BaseModel):
     discussion_notes: str
     jd_text: str
     jd_link: str
-    is_sample: bool
     rounds: list[RoundRead]
