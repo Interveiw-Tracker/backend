@@ -1,5 +1,5 @@
 from datetime import date
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal, get_args
 
 from sqlalchemy import CheckConstraint, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -9,10 +9,15 @@ from app.core.database import Base, one_of, text_column
 if TYPE_CHECKING:
     from app.interview_round.model import InterviewRound
 
-STATUSES = ("Call received", "In process", "Awaiting response", "Offer", "Rejected", "Declined", "No response")
-WORK_MODES = ("Onsite", "Hybrid", "Remote")
-CHANNELS = ("Phone call", "Email", "LinkedIn", "Naukri", "WhatsApp", "Other")
-SOURCES = ("Naukri", "LinkedIn", "Referral", "Company site", "Consultancy", "Other")
+Status = Literal["Call received", "In process", "Awaiting response", "Offer", "Rejected", "Declined", "No response"]
+WorkMode = Literal["Onsite", "Hybrid", "Remote"]
+Channel = Literal["Phone call", "Email", "LinkedIn", "Naukri", "WhatsApp", "Other"]
+Source = Literal["Naukri", "LinkedIn", "Referral", "Company site", "Consultancy", "Other"]
+
+STATUSES = get_args(Status)
+WORK_MODES = get_args(WorkMode)
+CHANNELS = get_args(Channel)
+SOURCES = get_args(Source)
 
 
 class Company(Base):

@@ -1,19 +1,23 @@
 from datetime import date, time
+from typing import Literal, get_args
 
 from sqlalchemy import ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base, one_of, text_column
 
-ROUND_TYPES = (
+RoundType = Literal[
     "HR screen",
     "Online assessment / coding",
     "Technical",
     "System design",
     "Managerial",
     "HR final",
-)
-RESULTS = ("Scheduled", "Awaiting result", "Cleared", "Not cleared")
+]
+Result = Literal["Scheduled", "Awaiting result", "Cleared", "Not cleared"]
+
+ROUND_TYPES = get_args(RoundType)
+RESULTS = get_args(Result)
 
 
 class InterviewRound(Base):

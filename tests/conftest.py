@@ -1,7 +1,6 @@
 import asyncio
 import os
 import sys
-from datetime import date
 
 from app.core.config import settings
 
@@ -13,9 +12,7 @@ import pytest_asyncio  # noqa: E402
 from httpx import ASGITransport, AsyncClient  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 
-from app.company.model import Company  # noqa: E402
-from app.core.database import engine, session_factory  # noqa: E402
-from app.interview_round.model import InterviewRound  # noqa: E402
+from app.core.database import engine  # noqa: E402
 from app.main import app  # noqa: E402
 
 
@@ -38,19 +35,11 @@ async def client():
 
 
 @pytest_asyncio.fixture
-async def two_companies():
-    """Added directly because there is no create endpoint yet."""
-    acme = Company(
-        name="Acme",
-        status="In process",
-        offered_ctc=11.8,
-        rounds=[
-            InterviewRound(round_type="HR screen", round_date=date(2030, 1, 10)),
-            InterviewRound(round_type="Technical", round_date=date(2030, 1, 15)),
-        ],
-    )
-    async with session_factory() as session:
-        session.add(acme)
-        await session.commit()
-        session.add(Company(name="Globex"))
-        await session.commit()
+async def two_companies(client):
+    rounds = [
+        {"round_type": "HR screen", "round_date": "2030-01-10"},
+        {"round_type": "Technical", "round_date": "2030-01-15"},
+    ]
+    acme = {"name": "Acme", "status": "In process", "offered_ctc": 11.8, "rounds": rounds}
+    for body in (acme, {"name": "Globex"}):
+        assert (await client.post("/api/companies", json=body)).status_code == 201

@@ -14,3 +14,7 @@ async def list_with_rounds(session: AsyncSession) -> Sequence[Company]:
 
 async def get_with_rounds(session: AsyncSession, company_id: int) -> Company | None:
     return await session.get(Company, company_id, options=[selectinload(Company.rounds)])
+
+
+async def add(session: AsyncSession, company: Company) -> None:
+    session.add(company)
