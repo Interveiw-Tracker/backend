@@ -19,6 +19,14 @@ async def update_round(session: AsyncSession, round_id: int, data: RoundUpdate) 
     return round_
 
 
+async def delete_round(session: AsyncSession, round_id: int) -> None:
+    round_ = await repository.get(session, round_id)
+    if round_ is None:
+        raise RoundNotFound
+    await repository.delete(session, round_)
+    await session.commit()
+
+
 async def schedule(session: AsyncSession, company_id: int, data: RoundSchedule) -> InterviewRound:
     await company_service.mark_scheduled(session, company_id)
     round_ = InterviewRound(

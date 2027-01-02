@@ -12,5 +12,9 @@ async def apply(round_: InterviewRound, changes: dict[str, object]) -> None:
         setattr(round_, field, value)
 
 
+async def delete(session: AsyncSession, round_: InterviewRound) -> None:
+    await session.delete(round_)
+
+
 async def add(session: AsyncSession, round_: InterviewRound) -> None:
     session.add(round_)

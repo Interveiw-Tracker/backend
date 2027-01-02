@@ -12,7 +12,8 @@ if TYPE_CHECKING:
 
 
 class Status(StrEnum):
-    CALL_RECEIVED = "Call received"
+    RECEIVED_PHONE_CALL = "Received Phone call"
+    REACHED_OUT = "Reached out"
     IN_PROCESS = "In process"
     AWAITING_RESPONSE = "Awaiting response"
     OFFER = "Offer"
@@ -22,6 +23,7 @@ class Status(StrEnum):
 
 
 class WorkMode(StrEnum):
+    NOT_DISCUSSED = "Not discussed"
     ONSITE = "Onsite"
     HYBRID = "Hybrid"
     REMOTE = "Remote"
@@ -45,6 +47,10 @@ class Source(StrEnum):
     OTHER = "Other"
 
 
+# The first contact, before any next step. Which one applies depends on the channel.
+CONTACT_STATUSES = (Status.RECEIVED_PHONE_CALL, Status.REACHED_OUT)
+
+
 class Company(Base):
     __tablename__ = "company"
     __table_args__ = (
@@ -58,9 +64,9 @@ class Company(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String)
     role: Mapped[str] = text_column()
-    status: Mapped[str] = mapped_column(String, default=Status.CALL_RECEIVED, server_default=Status.CALL_RECEIVED)
+    status: Mapped[str] = mapped_column(String, default=Status.RECEIVED_PHONE_CALL, server_default=Status.RECEIVED_PHONE_CALL)
     location: Mapped[str] = text_column()
-    work_mode: Mapped[str] = mapped_column(String, default=WorkMode.HYBRID, server_default=WorkMode.HYBRID)
+    work_mode: Mapped[str] = mapped_column(String, default=WorkMode.NOT_DISCUSSED, server_default=WorkMode.NOT_DISCUSSED)
     recruiter_name: Mapped[str] = text_column()
     contacted_via: Mapped[str] = mapped_column(String, default=Channel.PHONE_CALL, server_default=Channel.PHONE_CALL)
     phone: Mapped[str] = text_column()

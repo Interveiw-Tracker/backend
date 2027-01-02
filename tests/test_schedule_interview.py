@@ -40,7 +40,8 @@ async def test_the_round_is_an_hr_screen_unless_another_type_is_chosen(client):
 @pytest.mark.parametrize(
     "before, after",
     [
-        ("Call received", "In process"),
+        ("Received Phone call", "In process"),
+        ("Reached out", "In process"),
         ("Awaiting response", "In process"),
         ("No response", "In process"),
         ("In process", "In process"),

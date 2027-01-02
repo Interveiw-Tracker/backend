@@ -9,7 +9,7 @@ async def test_companies_are_listed_newest_first(client, two_companies):
     companies = (await client.get("/api/companies")).json()
 
     assert [(c["name"], c["status"]) for c in companies] == [
-        ("Globex", "Call received"),
+        ("Globex", "Received Phone call"),
         ("Acme", "In process"),
     ]
 

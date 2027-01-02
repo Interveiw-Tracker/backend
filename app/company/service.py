@@ -3,7 +3,7 @@ from collections.abc import Sequence
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.company import repository
-from app.company.model import Company, Status
+from app.company.model import CONTACT_STATUSES, Channel, Company, Status
 from app.company.schema import CompanyCreate, CompanyUpdate
 from app.interview_round.model import InterviewRound
 
@@ -25,7 +25,10 @@ async def get_company(session: AsyncSession, company_id: int) -> Company:
 
 async def create_company(session: AsyncSession, data: CompanyCreate) -> Company:
     rounds = [InterviewRound(**round_.model_dump()) for round_ in data.rounds]
-    company = Company(**data.model_dump(exclude={"rounds"}), rounds=rounds)
+    status = data.status or (
+        Status.RECEIVED_PHONE_CALL if data.contacted_via == Channel.PHONE_CALL else Status.REACHED_OUT
+    )
+    company = Company(**data.model_dump(exclude={"rounds", "status"}), status=status, rounds=rounds)
     await repository.add(session, company)
     await session.commit()
     return company
@@ -48,6 +51,6 @@ async def mark_scheduled(session: AsyncSession, company_id: int) -> None:
     """Apply what scheduling an interview means for a Company. The caller commits."""
     company = await get_company(session, company_id)
     changes: dict[str, object] = {"will_get_back": False}
-    if company.status in (Status.CALL_RECEIVED, Status.AWAITING_RESPONSE, Status.NO_RESPONSE):
+    if company.status in (*CONTACT_STATUSES, Status.AWAITING_RESPONSE, Status.NO_RESPONSE):
         changes["status"] = Status.IN_PROCESS
     await repository.apply(company, changes)
