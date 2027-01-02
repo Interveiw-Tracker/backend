@@ -1,14 +1,13 @@
 import asyncio
 
 from alembic import context
-from sqlalchemy.engine import Connection
-from sqlalchemy.ext.asyncio import create_async_engine
-
 from app.companies import model as companies_model  # noqa: F401
 from app.core.config import settings
 from app.core.database import Base
 from app.interview_rounds import model as interview_rounds_model  # noqa: F401
 from app.users import model as users_model  # noqa: F401
+from sqlalchemy.engine import Connection
+from sqlalchemy.ext.asyncio import create_async_engine
 
 
 def migrate(connection: Connection) -> None:
