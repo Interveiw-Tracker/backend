@@ -1,19 +1,33 @@
 from collections.abc import Sequence
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.company.model import Company
 
 
-async def list_with_rounds(session: AsyncSession) -> Sequence[Company]:
-    statement = select(Company).options(selectinload(Company.rounds)).order_by(Company.id.desc())
+async def list_with_rounds(session: AsyncSession, user_id: int) -> Sequence[Company]:
+    statement = (
+        select(Company)
+        .where(Company.user_id == user_id)
+        .options(selectinload(Company.rounds))
+        .order_by(Company.id.desc())
+    )
     return (await session.execute(statement)).scalars().all()
 
 
-async def get_with_rounds(session: AsyncSession, company_id: int) -> Company | None:
-    return await session.get(Company, company_id, options=[selectinload(Company.rounds)])
+async def get_with_rounds(session: AsyncSession, user_id: int, company_id: int) -> Company | None:
+    statement = (
+        select(Company)
+        .where(Company.id == company_id, Company.user_id == user_id)
+        .options(selectinload(Company.rounds))
+    )
+    return (await session.execute(statement)).scalar_one_or_none()
+
+
+async def set_owner_where_none(session: AsyncSession, user_id: int) -> None:
+    await session.execute(update(Company).where(Company.user_id.is_(None)).values(user_id=user_id))
 
 
 async def add(session: AsyncSession, company: Company) -> None:

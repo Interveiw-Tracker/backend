@@ -2,7 +2,7 @@ from datetime import date
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, Numeric, String, Text
+from sqlalchemy import CheckConstraint, ForeignKey, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base, one_of, text_column
@@ -62,6 +62,8 @@ class Company(Base):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    # Empty only for Companies saved before there was a login, until the first User signs up.
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("app_user.id", ondelete="CASCADE"), index=True)
     name: Mapped[str] = mapped_column(String)
     role: Mapped[str] = text_column()
     status: Mapped[str] = mapped_column(String, default=Status.RECEIVED_PHONE_CALL, server_default=Status.RECEIVED_PHONE_CALL)

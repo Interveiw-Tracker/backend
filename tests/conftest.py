@@ -29,8 +29,44 @@ async def fresh_database():
 
 
 @pytest_asyncio.fixture
-async def client():
+async def anonymous():
+    """A client nobody has signed in on."""
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as http:
+        yield http
+
+
+SIGN_UP = {"first_name": "Asha", "email": "asha@example.com", "password": "password123"}
+
+
+def bearer(tokens):
+    return {"Authorization": f"Bearer {tokens['access_token']}"}
+
+
+async def register(http):
+    """Register a User and return the tokens, leaving the client signed out."""
+    return (await http.post("/api/auth/register", json=SIGN_UP)).json()
+
+
+async def sign_up(http, email):
+    """Register a User and make the client act as them."""
+    response = await http.post("/api/auth/register", json={**SIGN_UP, "email": email})
+    assert response.status_code == 201, response.text
+    http.headers.update(bearer(response.json()))
+
+
+@pytest_asyncio.fixture
+async def client():
+    """A signed-in client."""
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as http:
+        await sign_up(http, "asha@example.com")
+        yield http
+
+
+@pytest_asyncio.fixture
+async def other():
+    """A second signed-in User."""
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as http:
+        await sign_up(http, "ben@example.com")
         yield http
 
 

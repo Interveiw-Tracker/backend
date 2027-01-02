@@ -8,6 +8,7 @@ from app.company import model as company_model  # noqa: F401
 from app.core.config import settings
 from app.core.database import Base
 from app.interview_round import model as interview_round_model  # noqa: F401
+from app.user import model as user_model  # noqa: F401
 
 
 def migrate(connection: Connection) -> None:

@@ -1,6 +1,9 @@
-from typing import ClassVar, Self
+from typing import Annotated, ClassVar, Self
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
+
+# The largest value a Numeric(6, 2) column can hold.
+Lpa = Annotated[float, Field(ge=0, le=9999.99)]
 
 
 class PartialUpdate(BaseModel):
