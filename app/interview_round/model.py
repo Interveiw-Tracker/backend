@@ -18,9 +18,9 @@ class RoundType(StrEnum):
 
 class Result(StrEnum):
     SCHEDULED = "Scheduled"
-    AWAITING_RESULT = "Awaiting result"
-    CLEARED = "Cleared"
-    NOT_CLEARED = "Not cleared"
+    POSITIVE = "Positive"
+    HOLD = "Hold"
+    NEGATIVE = "Negative"
 
 
 class InterviewRound(Base):

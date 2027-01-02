@@ -39,7 +39,7 @@ async def test_every_field_and_round_is_saved_and_the_status_is_left_alone(clien
     rounds = [
         {"round_type": "Technical", "result": "Scheduled", "round_date": "2030-01-10", "round_time": "10:30:00",
          "interviewer": "Lee", "venue": "Meet", "questions_asked": "Q", "feedback": "F", "topics_to_revise": "T"},
-        {"round_type": "HR final", "result": "Cleared"},
+        {"round_type": "HR final", "result": "Positive"},
     ]
 
     created = await client.post("/api/companies", json={**details, "rounds": rounds})

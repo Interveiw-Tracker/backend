@@ -20,10 +20,14 @@ class RoundCreate(BaseModel):
 
 class RoundSchedule(BaseModel):
     round_type: RoundType = RoundType.HR_SCREEN
+    result: Result = Result.SCHEDULED
     round_date: date
     round_time: time | None = None
     interviewer: str = ""
     venue: str = ""
+    questions_asked: str = ""
+    feedback: str = ""
+    topics_to_revise: str = ""
 
 
 class RoundUpdate(PartialUpdate):
