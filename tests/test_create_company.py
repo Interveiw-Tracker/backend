@@ -7,14 +7,29 @@ async def test_a_logged_company_can_be_read_back_with_the_default_choices(client
     assert response.status_code == 201
     saved = (await client.get(f"/api/companies/{response.json()['id']}")).json()
     assert (saved["name"], saved["status"], saved["contacted_via"], saved["source"], saved["work_mode"]) == (
-        "Acme", "Call received", "Phone call", "Naukri", "Hybrid",
+        "Acme", "Received Phone call", "Phone call", "Naukri", "Not discussed",
     )
     assert saved["rounds"] == []
 
 
+@pytest.mark.parametrize("channel", ["Email", "LinkedIn", "Naukri", "WhatsApp", "Other"])
+async def test_a_company_that_did_not_phone_has_reached_out(client, channel):
+    response = await client.post("/api/companies", json={"name": "Acme", "contacted_via": channel})
+
+    assert response.json()["status"] == "Reached out"
+
+
+async def test_a_chosen_status_is_kept_whatever_the_channel(client):
+    body = {"name": "Acme", "contacted_via": "LinkedIn", "status": "Received Phone call"}
+
+    response = await client.post("/api/companies", json=body)
+
+    assert response.json()["status"] == "Received Phone call"
+
+
 async def test_every_field_and_round_is_saved_and_the_status_is_left_alone(client):
     details = {
-        "name": "Acme", "role": "React developer", "status": "Call received", "location": "Pune",
+        "name": "Acme", "role": "React developer", "status": "Received Phone call", "location": "Pune",
         "work_mode": "Remote", "recruiter_name": "Dana", "contacted_via": "WhatsApp", "phone": "98765",
         "email": "dana@example.com", "source": "Referral", "contacted_on": "2030-01-02",
         "salary_discussed": "12-14 LPA", "current_ctc": 8, "expected_ctc": 12.5, "offered_ctc": 13,
@@ -24,7 +39,7 @@ async def test_every_field_and_round_is_saved_and_the_status_is_left_alone(clien
     rounds = [
         {"round_type": "Technical", "result": "Scheduled", "round_date": "2030-01-10", "round_time": "10:30:00",
          "interviewer": "Lee", "venue": "Meet", "questions_asked": "Q", "feedback": "F", "topics_to_revise": "T"},
-        {"round_type": "HR final", "result": "Cleared"},
+        {"round_type": "HR final", "result": "Positive"},
     ]
 
     created = await client.post("/api/companies", json={**details, "rounds": rounds})

@@ -18,9 +18,9 @@ Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 class CompanyCreate(BaseModel):
     name: Name
     role: str = ""
-    status: Status = Status.CALL_RECEIVED
+    status: Status | None = None  # Left out, it follows the channel.
     location: str = ""
-    work_mode: WorkMode = WorkMode.HYBRID
+    work_mode: WorkMode = WorkMode.NOT_DISCUSSED
     recruiter_name: str = ""
     contacted_via: Channel = Channel.PHONE_CALL
     phone: str = ""

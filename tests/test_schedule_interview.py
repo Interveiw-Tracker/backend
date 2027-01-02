@@ -13,12 +13,11 @@ async def schedule(client, company_id, **fields):
     return await client.post(f"/api/companies/{company_id}/rounds", json={"round_date": "2030-01-10", **fields})
 
 
-async def test_the_round_is_saved_as_scheduled(client):
+async def test_a_round_is_saved_as_scheduled_unless_a_result_is_given(client):
     company = await create(client)
 
     response = await schedule(
         client, company["id"], round_type="Technical", round_time="10:30:00", interviewer="Lee", venue="Meet",
-        result="Cleared",
     )
 
     assert response.status_code == 201
@@ -27,6 +26,16 @@ async def test_the_round_is_saved_as_scheduled(client):
     assert [saved[k] for k in ("round_type", "result", "round_date", "round_time", "interviewer", "venue")] == [
         "Technical", "Scheduled", "2030-01-10", "10:30:00", "Lee", "Meet",
     ]
+
+
+async def test_a_round_that_already_happened_keeps_its_result_and_notes(client):
+    company = await create(client)
+    notes = {"result": "Positive", "questions_asked": "Q", "feedback": "Positive", "topics_to_revise": "T"}
+
+    await schedule(client, company["id"], **notes)
+
+    [saved] = (await read(client, company["id"]))["rounds"]
+    assert {key: saved[key] for key in notes} == notes
 
 
 async def test_the_round_is_an_hr_screen_unless_another_type_is_chosen(client):
@@ -40,7 +49,8 @@ async def test_the_round_is_an_hr_screen_unless_another_type_is_chosen(client):
 @pytest.mark.parametrize(
     "before, after",
     [
-        ("Call received", "In process"),
+        ("Received Phone call", "In process"),
+        ("Reached out", "In process"),
         ("Awaiting response", "In process"),
         ("No response", "In process"),
         ("In process", "In process"),

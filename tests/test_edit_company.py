@@ -42,11 +42,11 @@ async def test_an_invalid_change_is_rejected_and_nothing_changes(client, acme, c
 async def test_only_the_round_fields_sent_are_changed(client, acme):
     first, second = acme["rounds"]
 
-    response = await client.patch(f"/api/rounds/{first['id']}", json={"result": "Cleared", "round_date": "2030-01-10"})
+    response = await client.patch(f"/api/rounds/{first['id']}", json={"result": "Positive", "round_date": "2030-01-10"})
 
     assert response.status_code == 200
     assert (await read(client, acme["id"]))["rounds"] == [
-        {**first, "result": "Cleared", "round_date": "2030-01-10"},
+        {**first, "result": "Positive", "round_date": "2030-01-10"},
         second,
     ]
 

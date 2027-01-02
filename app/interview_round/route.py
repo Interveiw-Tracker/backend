@@ -24,6 +24,14 @@ async def update_round(round_id: int, data: RoundUpdate, session: Session) -> In
         raise HTTPException(status_code=404, detail="Interview round not found")
 
 
+@router.delete("/{round_id}", status_code=204)
+async def delete_round(round_id: int, session: Session) -> None:
+    try:
+        await service.delete_round(session, round_id)
+    except service.RoundNotFound:
+        raise HTTPException(status_code=404, detail="Interview round not found")
+
+
 @company_rounds_router.post("", response_model=RoundRead, status_code=201)
 async def schedule_interview(company_id: int, data: RoundSchedule, session: Session) -> InterviewRound:
     try:
