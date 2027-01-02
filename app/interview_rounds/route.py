@@ -3,12 +3,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.company.service import CompanyNotFound
+from app.companies.service import CompanyNotFound
 from app.core.auth import CurrentUserId
 from app.core.database import get_session
-from app.interview_round import service
-from app.interview_round.model import InterviewRound
-from app.interview_round.schema import RoundRead, RoundSchedule, RoundUpdate
+from app.interview_rounds import service
+from app.interview_rounds.model import InterviewRound
+from app.interview_rounds.schema import RoundRead, RoundSchedule, RoundUpdate
 
 router = APIRouter(prefix="/api/rounds", tags=["rounds"])
 

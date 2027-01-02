@@ -3,7 +3,7 @@ from datetime import date, time
 from pydantic import BaseModel, ConfigDict
 
 from app.core.schema import PartialUpdate
-from app.interview_round.model import Result, RoundType
+from app.interview_rounds.model import Result, RoundType
 
 
 class RoundCreate(BaseModel):

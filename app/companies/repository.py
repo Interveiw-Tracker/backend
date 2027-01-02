@@ -4,7 +4,7 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.company.model import Company
+from app.companies.model import Company
 
 
 async def list_with_rounds(session: AsyncSession, user_id: int) -> Sequence[Company]:

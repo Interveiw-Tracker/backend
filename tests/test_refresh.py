@@ -1,7 +1,7 @@
 import asyncio
 from datetime import timedelta
 
-from app.user import service
+from app.users import service
 from tests.conftest import bearer, register
 
 

@@ -81,9 +81,9 @@ async def test_each_user_lists_only_their_own_companies(client, other, acme):
 async def test_companies_saved_before_there_was_a_login_go_to_the_first_user_only(anonymous):
     # The API cannot create a Company without an owner, so this one step writes to the database.
     async with engine.begin() as connection:
-        await connection.execute(text("INSERT INTO company (name) VALUES ('Acme'), ('Globex')"))
+        await connection.execute(text("INSERT INTO companies (name) VALUES ('Acme'), ('Globex')"))
         await connection.execute(
-            text("INSERT INTO interview_round (company_id) SELECT id FROM company WHERE name = 'Acme'")
+            text("INSERT INTO interview_rounds (company_id) SELECT id FROM companies WHERE name = 'Acme'")
         )
 
     await sign_up(anonymous, "first@example.com")

@@ -4,9 +4,9 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.company import service
-from app.company.model import Company
-from app.company.schema import CompanyCreate, CompanyRead, CompanyUpdate
+from app.companies import service
+from app.companies.model import Company
+from app.companies.schema import CompanyCreate, CompanyRead, CompanyUpdate
 from app.core.auth import CurrentUserId
 from app.core.database import get_session
 

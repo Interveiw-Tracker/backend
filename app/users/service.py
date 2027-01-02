@@ -8,11 +8,11 @@ from argon2.exceptions import VerifyMismatchError
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.company import service as company_service
+from app.companies import service as companies_service
 from app.core.auth import create_access_token
-from app.user import repository
-from app.user.model import RefreshToken, User
-from app.user.schema import Login, Register, Tokens
+from app.users import repository
+from app.users.model import RefreshToken, User
+from app.users.schema import Login, Register, Tokens
 
 REFRESH_LIFETIME = timedelta(days=30)
 
@@ -67,7 +67,7 @@ async def register(session: AsyncSession, data: Register) -> Tokens:
     except IntegrityError:
         raise EmailTaken
     # Companies saved before there was a login go to the first User, as there are none left for a later one.
-    await company_service.claim_ownerless(session, user.id)
+    await companies_service.claim_ownerless(session, user.id)
     tokens = await _issue_tokens(session, user.id)
     await session.commit()
     return tokens

@@ -2,10 +2,10 @@ from collections.abc import Sequence
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.company import repository
-from app.company.model import CONTACT_STATUSES, Channel, Company, Status
-from app.company.schema import CompanyCreate, CompanyUpdate
-from app.interview_round.model import InterviewRound
+from app.companies import repository
+from app.companies.model import CONTACT_STATUSES, Channel, Company, Status
+from app.companies.schema import CompanyCreate, CompanyUpdate
+from app.interview_rounds.model import InterviewRound
 
 
 class CompanyNotFound(Exception):

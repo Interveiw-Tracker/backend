@@ -1,9 +1,9 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.company import service as company_service
-from app.interview_round import repository
-from app.interview_round.model import InterviewRound
-from app.interview_round.schema import RoundSchedule, RoundUpdate
+from app.companies import service as companies_service
+from app.interview_rounds import repository
+from app.interview_rounds.model import InterviewRound
+from app.interview_rounds.schema import RoundSchedule, RoundUpdate
 
 
 class RoundNotFound(Exception):
@@ -28,7 +28,7 @@ async def delete_round(session: AsyncSession, user_id: int, round_id: int) -> No
 
 
 async def schedule(session: AsyncSession, user_id: int, company_id: int, data: RoundSchedule) -> InterviewRound:
-    await company_service.mark_scheduled(session, user_id, company_id)
+    await companies_service.mark_scheduled(session, user_id, company_id)
     round_ = InterviewRound(company_id=company_id, **data.model_dump())
     await repository.add(session, round_)
     await session.commit()

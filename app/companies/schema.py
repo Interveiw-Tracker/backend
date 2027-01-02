@@ -4,9 +4,9 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
-from app.company.model import Channel, Source, Status, WorkMode
+from app.companies.model import Channel, Source, Status, WorkMode
 from app.core.schema import Lpa, PartialUpdate
-from app.interview_round.schema import RoundCreate, RoundRead
+from app.interview_rounds.schema import RoundCreate, RoundRead
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 

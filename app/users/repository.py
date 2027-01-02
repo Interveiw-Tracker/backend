@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.user.model import RefreshToken, User
+from app.users.model import RefreshToken, User
 
 
 async def add(session: AsyncSession, user: User) -> None:

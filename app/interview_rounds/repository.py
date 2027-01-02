@@ -1,8 +1,8 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.company.model import Company
-from app.interview_round.model import InterviewRound
+from app.companies.model import Company
+from app.interview_rounds.model import InterviewRound
 
 
 async def get(session: AsyncSession, user_id: int, round_id: int) -> InterviewRound | None:

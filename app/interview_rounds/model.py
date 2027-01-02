@@ -24,14 +24,14 @@ class Result(StrEnum):
 
 
 class InterviewRound(Base):
-    __tablename__ = "interview_round"
+    __tablename__ = "interview_rounds"
     __table_args__ = (
-        one_of("round_type", RoundType, "interview_round_type"),
-        one_of("result", Result, "interview_round_result"),
+        one_of("round_type", RoundType, "interview_rounds_type"),
+        one_of("result", Result, "interview_rounds_result"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    company_id: Mapped[int] = mapped_column(ForeignKey("company.id", ondelete="CASCADE"), index=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id", ondelete="CASCADE"), index=True)
     round_type: Mapped[str] = mapped_column(String, default=RoundType.HR_SCREEN, server_default=RoundType.HR_SCREEN)
     result: Mapped[str] = mapped_column(String, default=Result.SCHEDULED, server_default=Result.SCHEDULED)
     round_date: Mapped[date | None]
