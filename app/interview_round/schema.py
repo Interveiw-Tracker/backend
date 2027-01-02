@@ -18,6 +18,14 @@ class RoundCreate(BaseModel):
     topics_to_revise: str = ""
 
 
+class RoundSchedule(BaseModel):
+    round_type: RoundType = RoundType.HR_SCREEN
+    round_date: date
+    round_time: time | None = None
+    interviewer: str = ""
+    venue: str = ""
+
+
 class RoundUpdate(PartialUpdate):
     nullable = frozenset({"round_date", "round_time"})
 

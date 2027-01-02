@@ -3,12 +3,15 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.company.service import CompanyNotFound
 from app.core.database import get_session
 from app.interview_round import service
 from app.interview_round.model import InterviewRound
-from app.interview_round.schema import RoundRead, RoundUpdate
+from app.interview_round.schema import RoundRead, RoundSchedule, RoundUpdate
 
 router = APIRouter(prefix="/api/rounds", tags=["rounds"])
+
+company_rounds_router = APIRouter(prefix="/api/companies/{company_id}/rounds", tags=["rounds"])
 
 Session = Annotated[AsyncSession, Depends(get_session)]
 
@@ -19,3 +22,11 @@ async def update_round(round_id: int, data: RoundUpdate, session: Session) -> In
         return await service.update_round(session, round_id, data)
     except service.RoundNotFound:
         raise HTTPException(status_code=404, detail="Interview round not found")
+
+
+@company_rounds_router.post("", response_model=RoundRead, status_code=201)
+async def schedule_interview(company_id: int, data: RoundSchedule, session: Session) -> InterviewRound:
+    try:
+        return await service.schedule(session, company_id, data)
+    except CompanyNotFound:
+        raise HTTPException(status_code=404, detail="Company not found")

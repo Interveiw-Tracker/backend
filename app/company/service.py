@@ -3,7 +3,7 @@ from collections.abc import Sequence
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.company import repository
-from app.company.model import Company
+from app.company.model import Company, Status
 from app.company.schema import CompanyCreate, CompanyUpdate
 from app.interview_round.model import InterviewRound
 
@@ -42,3 +42,12 @@ async def delete_company(session: AsyncSession, company_id: int) -> None:
     # The rounds are already loaded, so the relationship cascade deletes them too.
     await repository.delete(session, await get_company(session, company_id))
     await session.commit()
+
+
+async def mark_scheduled(session: AsyncSession, company_id: int) -> None:
+    """Apply what scheduling an interview means for a Company. The caller commits."""
+    company = await get_company(session, company_id)
+    changes: dict[str, object] = {"will_get_back": False}
+    if company.status in (Status.CALL_RECEIVED, Status.AWAITING_RESPONSE, Status.NO_RESPONSE):
+        changes["status"] = Status.IN_PROCESS
+    await repository.apply(company, changes)
