@@ -2,13 +2,13 @@ from datetime import date
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, Numeric, String, Text
+from sqlalchemy import CheckConstraint, ForeignKey, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base, one_of, text_column
 
 if TYPE_CHECKING:
-    from app.interview_round.model import InterviewRound
+    from app.interview_rounds.model import InterviewRound
 
 
 class Status(StrEnum):
@@ -52,16 +52,18 @@ CONTACT_STATUSES = (Status.RECEIVED_PHONE_CALL, Status.REACHED_OUT)
 
 
 class Company(Base):
-    __tablename__ = "company"
+    __tablename__ = "companies"
     __table_args__ = (
-        CheckConstraint("btrim(name) <> ''", name="company_name_not_blank"),
-        one_of("status", Status, "company_status"),
-        one_of("work_mode", WorkMode, "company_work_mode"),
-        one_of("contacted_via", Channel, "company_contacted_via"),
-        one_of("source", Source, "company_source"),
+        CheckConstraint("btrim(name) <> ''", name="companies_name_not_blank"),
+        one_of("status", Status, "companies_status"),
+        one_of("work_mode", WorkMode, "companies_work_mode"),
+        one_of("contacted_via", Channel, "companies_contacted_via"),
+        one_of("source", Source, "companies_source"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    # Empty only for Companies saved before there was a login, until the first User signs up.
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     name: Mapped[str] = mapped_column(String)
     role: Mapped[str] = text_column()
     status: Mapped[str] = mapped_column(String, default=Status.RECEIVED_PHONE_CALL, server_default=Status.RECEIVED_PHONE_CALL)

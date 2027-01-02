@@ -21,7 +21,7 @@ async def test_call_received_is_split_by_how_the_recruiter_got_in_touch():
     await alembic("upgrade", "head")
 
     async with engine.connect() as connection:
-        rows = (await connection.execute(text("SELECT status, work_mode FROM company ORDER BY name"))).all()
+        rows = (await connection.execute(text("SELECT status, work_mode FROM companies ORDER BY name"))).all()
     # The work mode was already recorded, so it is kept.
     assert [tuple(row) for row in rows] == [("Received Phone call", "Hybrid"), ("Reached out", "Hybrid")]
 
@@ -40,5 +40,5 @@ async def test_round_results_become_positive_hold_and_negative():
     await alembic("upgrade", "head")
 
     async with engine.connect() as connection:
-        results = (await connection.execute(text("SELECT result FROM interview_round ORDER BY id"))).scalars().all()
+        results = (await connection.execute(text("SELECT result FROM interview_rounds ORDER BY id"))).scalars().all()
     assert results == ["Positive", "Hold", "Negative", "Scheduled"]

@@ -2,15 +2,11 @@ from datetime import date
 
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
-from app.company.model import Channel, Source, Status, WorkMode
-from app.core.schema import PartialUpdate
-from app.interview_round.schema import RoundCreate, RoundRead
-
-# The largest value the Numeric(6, 2) column can hold.
-Lpa = Annotated[float, Field(ge=0, le=9999.99)]
-
+from app.companies.model import Channel, Source, Status, WorkMode
+from app.core.schema import Lpa, PartialUpdate
+from app.interview_rounds.schema import RoundCreate, RoundRead
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
